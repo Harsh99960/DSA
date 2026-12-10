@@ -32,12 +32,12 @@ public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
         if(lists.size()==0) return NULL;
         while(lists.size()>1){
-            ListNode* a = lists[lists.size()-1];
-            lists.pop_back();
-
-            ListNode* b = lists[lists.size()-1];
-            lists.pop_back();
-
+            ListNode* a = lists[0];
+            // lists.pop_back();
+            lists.erase(lists.begin());
+            ListNode* b = lists[0];
+            // lists.pop_back();
+            lists.erase(lists.begin());
             ListNode* c = mergeTwoLists(a , b);
             lists.push_back(c);
         }
